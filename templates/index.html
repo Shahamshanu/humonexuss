@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HUMONEXUS" />
+  <title>HUMONEXUS | Kerala Emergency Blood, Organ &amp; Surgical Network</title>
+  <link rel="icon" type="image/jpeg" href="/static/logo.jpg" />
+  <link rel="apple-touch-icon" href="/static/logo.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F8FB;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-solid: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(226, 232, 240, 0.85);
+      --navy: #0B192C;
+      --navy-mid: #102542;
+      --teal: #0d9488;
+      --cyan: #0891b2;
+      --teal-soft: #f0fdfa;
+      --crimson: #E11D48;
+      --crimson-soft: #fff1f2;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow-sm: 0 2px 10px rgba(11, 25, 44, 0.05);
+      --shadow-xl: 0 20px 35px -10px rgba(11, 25, 44, 0.12), 0 8px 16px -6px rgba(13, 148, 136, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Liberation Sans", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(13, 148, 136, 0.07) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(8, 145, 178, 0.07) 0px, transparent 45%),
+        radial-gradient(rgba(11, 25, 44, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .card-title, .kpi-val {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Header */
+    .topbar {
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 14px calc(24px + env(safe-area-inset-left));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 19px; letter-spacing: 0.6px; font-weight: 800; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .live-beacon {
+      position: relative;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+    .live-beacon::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #10b981;
+      animation: beaconRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    @keyframes beaconRing {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      75%, 100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .staff-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: all 0.2s ease;
+    }
+    .staff-link:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    /* Hero with ECG SVG Accent */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy) 0%, #0f2942 55%, #114357 100%);
+      color: #fff;
+      padding: 34px 24px;
+      border-bottom: 1px solid rgba(13, 148, 136, 0.25);
+    }
+    .hero-ecg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      display: flex;
+      align-items: center;
+    }
+    .hero-ecg svg {
+      width: 100%;
+      height: 110px;
+    }
+    .ecg-path {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      animation: ecgDraw 5.5s linear infinite;
+    }
+    @keyframes ecgDraw {
+      0% { stroke-dashoffset: 1200; opacity: 0.2; }
+      20% { opacity: 1; }
+      85% { stroke-dashoffset: 0; opacity: 0.9; }
+      100% { stroke-dashoffset: -200; opacity: 0; }
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 720px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 40px;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-teal {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.28);
+    }
+    .btn-teal:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(225, 29, 72, 0.32);
+    }
+    .btn-crimson:hover { background: #be123c; transform: translateY(-1px); }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn-outline:hover { background: #fff; border-color: rgba(13, 148, 136, 0.45); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(6px);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.18); transform: translateY(-1px); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1380px;
+      margin: 22px auto 40px;
+      padding: 0 20px;
+    }
+
+    /* Frosted Glass Cards & Motion */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(13, 148, 136, 0.32);
+    }
+    .lift-hover:hover { transform: translateY(-4px); }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      padding: 16px 18px;
+      border-top: 3px solid var(--teal);
+    }
+    .kpi-card.sos { border-top-color: var(--crimson); }
+    .kpi-card.icu { border-top-color: var(--cyan); }
+    .kpi-card.ot { border-top-color: var(--emerald); }
+    .kpi-card.donor { border-top-color: var(--teal); }
+    .kpi-card.organ { border-top-color: var(--navy); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Toolbar / Tabs */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: rgba(13, 148, 136, 0.08); color: var(--navy); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .filters select { width: auto; min-width: 165px; }
+
+    /* Blood Group Progress Cards */
+    .blood-tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .blood-tile {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .blood-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-xl);
+      border-color: rgba(13, 148, 136, 0.35);
+    }
+    .blood-tile.low {
+      border-color: rgba(225, 29, 72, 0.35);
+      background: linear-gradient(180deg, #ffffff 0%, #fff1f2 100%);
+    }
+    .blood-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .blood-tile-group {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .blood-tile.low .blood-tile-group { color: var(--crimson); }
+    .blood-tile-units {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      font-variant-numeric: tabular-nums;
+    }
+    .blood-tile.low .blood-tile-units { color: var(--crimson); }
+    .progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal) 0%, var(--cyan) 100%);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blood-tile.low .progress-fill {
+      background: linear-gradient(90deg, #f43f5e 0%, var(--crimson) 100%);
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .grid-2 > .card, .grid-3 > .card { margin-bottom: 0; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: rgba(248, 250, 252, 0.8);
+    }
+    tr:hover td { background: rgba(240, 253, 250, 0.55); }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .pill-dot.pulse {
+      animation: dotPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+    .pill-red { background: var(--crimson-soft); color: var(--crimson); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-amber { background: var(--amber-soft); color: #b45309; }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    .pill-sos-critical {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35);
+      animation: sosRing 2s infinite;
+    }
+    @keyframes sosRing {
+      0% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+      70% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+    }
+
+    .blood-chip {
+      display: inline-block;
+      min-width: 36px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #fecdd3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hospital Card */
+    .hosp-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .readiness-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hosp-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .metric-box {
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .metric-box strong {
+      display: block;
+      font-size: 17px;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-box span { font-size: 11px; color: var(--muted); }
+    .inv-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .inv-item {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      background: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .inv-item.low {
+      background: var(--crimson-soft);
+      border-color: #fecdd3;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .form-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Digital Organ Donor Card (Modal-style smooth reveal) */
+    .donor-card-preview {
+      margin-top: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy) 0%, #10384e 55%, #0d9488 100%);
+      color: #fff;
+      padding: 20px;
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      box-shadow: 0 18px 34px -10px rgba(11, 25, 44, 0.35);
+      transform-origin: center;
+      animation: cardPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .donor-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .donor-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 13px;
+    }
+    .donor-card-grid span {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #99f6e4;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1380px;
+      margin: 24px auto 32px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Glassmorphic Slide-in Toasts */
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--cyan);
+      max-width: 380px;
+      animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.ok { border-left-color: var(--teal); }
+    .toast.err { border-left-color: var(--crimson); }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .btn-whatsapp {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-whatsapp:hover { background: #15803d; }
+
+    /* SOS Match & Dispatch Confirmation Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(11, 25, 44, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: fadeIn 0.22s ease;
+    }
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 28px 50px -12px rgba(11, 25, 44, 0.35);
+      padding: 22px;
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .donor-match-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .donor-contact-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px;
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .filters { width: 100%; }
+      .filters select { width: 100%; min-width: 0; }
+      .hero { padding: 24px 16px; }
+      .hero h2 { font-size: 21px; }
+      .container { padding: 0 12px; margin: 16px auto 32px; }
+      .toolbar { padding: 12px; }
+      .tabs {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+      }
+      .tab-btn { flex-shrink: 0; }
+      .toast-wrap {
+        left: 12px;
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+      .toast { max-width: 100%; }
+      .modal-panel { padding: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableDonorCard, #printableDonorCard * { visibility: visible; }
+      #printableDonorCard {
+        position: fixed;
+        left: 20px;
+        top: 20px;
+        width: 420px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/static/logo.jpg" alt="HUMONEXUS Logo" class="brand-logo" />
+        <div>
+          <h1>HUMONEXUS</h1>
+          <p>Kerala Public Emergency Blood, Organ &amp; Surgical Readiness Grid</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="live-badge"><span class="live-beacon"></span> KERALA EMERGENCY NETWORK &bull; LIVE</span>
+        <a href="/staff" class="staff-link">Hospital &amp; Staff Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-ecg" aria-hidden="true">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path class="ecg-path" fill="none" stroke="#2dd4bf" stroke-width="2.5"
+          d="M0,65 L180,65 L205,65 L220,45 L235,85 L252,18 L268,102 L284,52 L298,65 L520,65 L545,65 L560,42 L575,88 L592,15 L608,104 L624,50 L638,65 L880,65 L905,65 L920,45 L935,85 L952,18 L968,102 L984,52 L998,65 L1200,65" />
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <h2>Immediate Emergency Medical Access</h2>
+        <p>Find live blood units across Kerala hospitals, locate eligible donors, broadcast an Emergency Blood SOS to rapid-response biker groups, check ICU &amp; OT readiness, or register an Organ Donor Pledge instantly.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-crimson" onclick="openSosSection()">Request Emergency Blood (SOS)</button>
+        <button class="btn btn-ghost-light" onclick="switchTab('hospitals')">Check ICU &amp; OT Readiness</button>
+        <button class="btn btn-ghost-light" onclick="switchTab('organs')">Organ Donor Pledge</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIORITY SECTION: EMERGENCY BLOOD SOS ALERT -->
+  <section class="container" id="emergencySosFirstSection" style="margin-top:18px;margin-bottom:10px;">
+    <div class="grid-2">
+      <div class="glass-card card" id="publicSosCard" style="border-top:4px solid var(--crimson);">
+        <div class="card-header">
+          <div>
+            <div class="card-title" style="font-size:18px;color:var(--crimson);">Emergency Blood SOS Alert &mdash; Immediate Dispatch</div>
+            <div class="card-sub">Broadcast directly to nearest compatible donors &amp; Kerala blood banks</div>
+          </div>
+          <span class="pill pill-sos-critical"><span class="pill-dot pulse"></span> Priority SOS</span>
+        </div>
+        <form onsubmit="submitSOS(event)">
+          <!-- Step 1: User's Current Location (Live GPS + District Fallback) -->
+          <div style="padding:12px;border-radius:12px;background:var(--teal-soft);border:1px solid rgba(13,148,136,0.25);margin-bottom:12px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:12px;color:var(--navy);text-transform:uppercase;letter-spacing:0.4px;">1. Your Current Location (For Nearest Donor &amp; Blood Bank Ranking)</strong>
+              <button type="button" class="btn btn-teal btn-sm" onclick="detectGpsLocation()">Detect My Live GPS Location</button>
+            </div>
+            <input type="hidden" id="sosUserLat" />
+            <input type="hidden" id="sosUserLon" />
+            <div class="form-grid">
+              <div>
+                <label>Kerala District (Fallback / Manual)</label>
+                <select id="sosDistrict"></select>
+              </div>
+              <div>
+                <label>Town / Landmark (Optional)</label>
+                <input id="sosLocationLabel" placeholder="e.g. Perinthalmanna / Edappally" />
+              </div>
+            </div>
+            <div id="gpsStatusBadge" style="margin-top:6px;font-size:12px;color:var(--muted);">GPS not detected yet &mdash; using selected Kerala district center, or tap Detect GPS.</div>
+          </div>
+
+          <!-- Step 2: Admitted Hospital & Patient Details -->
+          <div class="form-grid">
+            <div style="grid-column: 1 / -1;">
+              <label>2. Admitted Hospital &amp; Location (Searchable Kerala Registry)</label>
+              <input id="sosHospital" list="keralaHospitalsDatalist" required placeholder="Search or type admitted hospital (e.g. Govt. Medical College Kozhikode)" oninput="syncHospitalDistrictFromInput()" />
+              <datalist id="keralaHospitalsDatalist"></datalist>
+            </div>
+            <div><label>Patient Name</label><input id="sosPatientName" required placeholder="e.g. Shahana" /></div>
+            <div>
+              <label>Required Blood Group</label>
+              <select id="sosBloodGroup"></select>
+            </div>
+            <div><label>Units Needed</label><input id="sosUnits" type="number" min="1" value="2" required /></div>
+            <div>
+              <label>Urgency Level</label>
+              <select id="sosUrgency">
+                <option>Critical — Within 1 Hour</option>
+                <option>Urgent — Within 3 Hours</option>
+                <option>Scheduled Surgery</option>
+              </select>
+            </div>
+            <div><label>Requester Phone</label><input id="sosPhone" required placeholder="+91-9847000000" /></div>
+          </div>
+
+          <div class="form-actions" style="margin-top:12px;">
+            <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--ink);">
+              <input id="sosBikerAlert" type="checkbox" checked style="width:auto;" />
+              Alert Local Biker Rapid-Response Groups
+            </label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="previewNearestResources()">Find Nearest Donors &amp; Banks</button>
+              <button type="submit" class="btn btn-crimson">Broadcast SOS Alert</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Live Active SOS + Family Tracker -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="glass-card card" id="sosTrackerCard">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Live SOS Status Tracker (Patient Families)</div>
+              <div class="card-sub">Check progress without logging in (e.g. <strong>HNX-SOS-101</strong>)</div>
+            </div>
+            <span class="pill pill-teal"><span class="pill-dot pulse"></span> Live Tracker</span>
+          </div>
+          <form onsubmit="trackSosByCode(event)" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input id="trackSosInput" type="text" placeholder="Enter Tracking ID (e.g. HNX-SOS-101)" style="flex:1;min-width:180px;" required />
+            <button type="submit" class="btn btn-teal btn-sm">Track Live Status</button>
+          </form>
+          <div id="sosTrackerResult" class="hidden" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--surface-alt);border:1px solid var(--line);"></div>
+        </div>
+
+        <div class="glass-card card" style="flex:1;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Active SOS &amp; Transfer Queue</div>
+              <div class="card-sub">Tap any Tracking ID to inspect live donor ETA &amp; Golden-Hour timer</div>
+            </div>
+          </div>
+          <div class="table-wrap" style="max-height:280px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient &amp; Hospital</th>
+                  <th>Blood</th>
+                  <th>Urgency &amp; Timer</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sosTableBodyFull"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Ranked Nearest Eligible Donors & Nearest Hospitals with Stock -->
+    <div id="nearestRankedSection" class="hidden" style="margin-top:16px;">
+      <div class="grid-2">
+        <div class="glass-card card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Nearest Eligible Donors (Sorted by Distance)</div>
+              <div class="card-sub" id="nearestDonorsSub">Ranked by blood compatibility &amp; Haversine GPS distance</div>
+            </div>
+            <span class="pill pill-teal" id="nearestDonorsCountBadge">0 Matched</span>
+          </div>
+          <div id="nearestDonorsCards" class="donor-match-grid"></div>
+        </div>
+
+        <div class="glass-card card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Nearest Hospitals with Available Blood Units</div>
+              <div class="card-sub" id="nearestHospitalsSub">Positive stock for requested blood group, sorted by closest km</div>
+            </div>
+            <span class="pill pill-blue" id="nearestHospitalsCountBadge">0 Hospitals</span>
+          </div>
+          <div id="nearestHospitalsCards" class="donor-match-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid">
+      <div class="glass-card lift-hover kpi-card reveal" style="transition-delay:0ms">
+        <div class="kpi-label">Total Blood Units</div>
+        <div class="kpi-val tabular" id="kpiBlood">0</div>
+        <div class="kpi-sub">Across Kerala blood banks</div>
+      </div>
+      <div class="glass-card lift-hover kpi-card sos reveal" style="transition-delay:60ms">
+        <div class="kpi-label">Active Emergency SOS</div>
+        <div class="kpi-val tabular" id="kpiSos">0</div>
+        <div class="kpi-sub">Biker rapid-response linked</div>
+      </div>
+      <div class="glass-card lift-hover kpi-card icu reveal" style="transition-delay:120ms">
+        <div class="kpi-label">ICU Beds Ready</div>
+        <div class="kpi-val tabular" id="kpiIcu">0</div>
+        <div class="kpi-sub" id="kpiVent">Ventilators: -</div>
+      </div>
+      <div class="glass-card lift-hover kpi-card ot reveal" style="transition-delay:180ms">
+        <div class="kpi-label">OT Rooms Ready</div>
+        <div class="kpi-val tabular" id="kpiOt">0</div>
+        <div class="kpi-sub" id="kpiHospCount">Hospitals online: -</div>
+      </div>
+      <div class="glass-card lift-hover kpi-card donor reveal" style="transition-delay:240ms">
+        <div class="kpi-label">Active Eligible Donors</div>
+        <div class="kpi-val tabular" id="kpiDonors">0</div>
+        <div class="kpi-sub" id="kpiCooldown">90-day cooldown hidden: -</div>
+      </div>
+      <div class="glass-card lift-hover kpi-card organ reveal" style="transition-delay:300ms">
+        <div class="kpi-label">K-SOTTO Transplant Centers</div>
+        <div class="kpi-val tabular" id="kpiTransplant">0</div>
+        <div class="kpi-sub" id="kpiOrganPledges">Active pledges: -</div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs & Global Filters -->
+    <section class="glass-card toolbar">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="blood" onclick="switchTab('blood')">Blood Bank &amp; Donor Finder</button>
+        <button class="tab-btn" data-tab="hospitals" onclick="switchTab('hospitals')">Hospital ICU &amp; Surgical Readiness</button>
+        <button class="tab-btn" data-tab="organs" onclick="switchTab('organs')">Organ Donor &amp; Transplant Registry</button>
+      </div>
+      <div class="filters">
+        <select id="filterDistrict" onchange="loadDashboard(true)">
+          <option value="">All Kerala Districts</option>
+        </select>
+        <select id="filterBloodGroup" onchange="loadDashboard(true)">
+          <option value="">All Blood Groups</option>
+        </select>
+        <button class="btn btn-outline btn-sm" onclick="loadDashboard(true)">Refresh Live Data</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: LIVE BLOOD BANK & DONOR FINDER -->
+    <section id="tab-blood">
+      <!-- Blood Group Level Tiles with Animated Progress Bars -->
+      <div class="blood-tiles" id="bloodGroupTiles"></div>
+
+      <div class="glass-card card reveal">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Kerala District Blood Inventory Matrix</div>
+            <div class="card-sub">Live hospital unit counts across districts (critical low &lt; 5 units highlighted)</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>District</th>
+                <th>A+</th><th>A-</th><th>B+</th><th>B-</th>
+                <th>O+</th><th>O-</th><th>AB+</th><th>AB-</th>
+                <th>Total Units</th>
+              </tr>
+            </thead>
+            <tbody id="districtMatrixBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-card card reveal">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Verified Eligible Blood Donors</div>
+              <div class="card-sub">Filtered by blood group &amp; district &bull; Donors in 90-day medical cooldown are automatically hidden</div>
+            </div>
+            <span class="pill pill-teal" id="eligibleBadge"><span class="pill-dot pulse"></span> 0 Eligible</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Donor</th>
+                  <th>Group</th>
+                  <th>District</th>
+                  <th>Eligibility</th>
+                </tr>
+              </thead>
+              <tbody id="donorsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card card reveal">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Live Emergency Blood SOS Feed</div>
+              <div class="card-sub">Active requests across Kerala &bull; Sorted by clinical urgency</div>
+            </div>
+            <button class="btn btn-crimson btn-sm" onclick="openSosSection()">+ Request Blood (SOS)</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Patient &amp; Hospital</th>
+                  <th>Blood</th>
+                  <th>Urgency</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sosTableBodyOverview"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HOSPITAL ICU, VENTILATOR & SURGICAL READINESS -->
+    <section id="tab-hospitals" class="hidden">
+      <div class="grid-3" id="hospitalCardsGrid"></div>
+    </section>
+
+    <!-- TAB 4: ORGAN DONOR & TRANSPLANT REGISTRY -->
+    <section id="tab-organs" class="hidden">
+      <div class="grid-2">
+        <div class="glass-card card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Register Organ Donor Pledge</div>
+              <div class="card-sub">Public K-SOTTO pledge &mdash; generates an instant printable Digital Organ Donor Card</div>
+            </div>
+            <span class="pill pill-teal"><span class="pill-dot"></span> Instant K-SOTTO Pledge</span>
+          </div>
+          <form onsubmit="submitOrganPledge(event)">
+            <div class="form-grid">
+              <div><label>Donor Full Name</label><input id="pledgeDonorName" required placeholder="Enter your full name" /></div>
+              <div><label>Blood Group</label><select id="pledgeBloodGroup"></select></div>
+              <div>
+                <label>Organ Type</label>
+                <select id="pledgeOrganType">
+                  <option>Kidney</option>
+                  <option>Liver</option>
+                  <option>Heart</option>
+                  <option>Cornea</option>
+                  <option>Lungs</option>
+                </select>
+              </div>
+              <div><label>Kerala District</label><select id="pledgeDistrict"></select></div>
+            </div>
+            <div class="form-actions">
+              <label style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;color:var(--ink);">
+                <input id="pledgeConsent" type="checkbox" checked style="width:auto;" />
+                Family &amp; Legal Consent Verified
+              </label>
+              <button type="submit" class="btn btn-teal">Register &amp; Generate Donor Card</button>
+            </div>
+          </form>
+
+          <!-- Instant Printable Digital Organ Donor Card -->
+          <div id="printableDonorCard" class="donor-card-preview hidden">
+            <div class="donor-card-top">
+              <div>
+                <div style="font-size:11px;letter-spacing:1px;color:#99f6e4;font-weight:700;">HUMONEXUS &bull; K-SOTTO REGISTRY</div>
+                <div style="font-size:17px;font-weight:800;">Digital Organ Donor Card</div>
+              </div>
+              <span class="pill pill-green" id="cardPledgeId">PLEDGE #0</span>
+            </div>
+            <div class="donor-card-grid">
+              <div><span>Donor Name</span><strong id="cardDonorName">-</strong></div>
+              <div><span>Blood Group</span><strong id="cardBloodGroup">-</strong></div>
+              <div><span>Pledged Organ</span><strong id="cardOrganType">-</strong></div>
+              <div><span>District</span><strong id="cardDistrict">-</strong></div>
+              <div><span>Consent Status</span><strong id="cardConsent">Verified</strong></div>
+              <div><span>Issued</span><strong id="cardDate">-</strong></div>
+            </div>
+            <div class="no-print" style="margin-top:14px;display:flex;justify-content:flex-end;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">Print Donor Card</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">K-SOTTO Licensed Transplant Centers</div>
+              <div class="card-sub">Search authorized Kerala hospitals for organ harvest &amp; transplant surgery</div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <input id="transplantSearch" type="text" placeholder="Search transplant center by hospital name or district..." oninput="renderTransplantCenters()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hospital</th>
+                  <th>District</th>
+                  <th>OT Ready</th>
+                  <th>Surgeon Status</th>
+                  <th>Contact</th>
+                </tr>
+              </thead>
+              <tbody id="transplantCentersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Privacy-First Organ Readiness &amp; Hospital Routing</div>
+            <div class="card-sub">Individual donor identities &amp; contacts are strictly protected &mdash; pledges route exclusively to verified Kerala K-SOTTO transplant hospitals &amp; Doctor/Admin queue</div>
+          </div>
+          <span class="pill pill-purple">Hospital-Only Routing</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Organ</th>
+                <th>Blood</th>
+                <th>District</th>
+                <th>Routed To</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="organRegistryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>HUMONEXUS Kerala Emergency Blood, Organ &amp; Surgical Readiness Grid &bull; Public Emergency Portal</span>
+    <a href="/staff" style="color:var(--muted);text-decoration:underline;">Hospital &amp; Staff Portal</a>
+  </footer>
+
+  <!-- SOS Match & Dispatch Confirmation Modal -->
+  <div id="sosMatchModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeSosModal()">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <span class="pill pill-teal" style="margin-bottom:6px;"><span class="pill-dot pulse"></span> Email &amp; SMS Alerts Dispatched</span>
+          <div class="card-title" id="sosModalTitle" style="font-size:19px;">Matching Donors Found &amp; Alerts Sent</div>
+          <div class="card-sub" id="sosModalSummary">-</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeSosModal()">Close</button>
+      </div>
+
+      <div id="sosModalDispatchBadges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;"></div>
+      <div id="sosModalAcceptLinkBox" class="hidden" style="margin-bottom:14px;padding:12px;border-radius:10px;background:var(--teal-soft);border:1px solid rgba(13,148,136,0.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+        <div style="font-size:12px;color:var(--navy);">
+          <strong>One-Tap Donor &ldquo;I'm On My Way&rdquo; Link:</strong>
+          <span id="sosModalAcceptUrlText" style="word-break:break-all;color:var(--teal);font-weight:600;"></span>
+        </div>
+        <a id="sosModalAcceptBtn" href="#" target="_blank" rel="noopener" class="btn btn-teal btn-sm">Open Donor ETA Page</a>
+      </div>
+
+      <div style="font-size:12px;font-weight:700;color:var(--navy);text-transform:uppercase;letter-spacing:0.5px;">
+        Matched Eligible Donors &mdash; Direct Contact
+      </div>
+      <div id="sosModalDonorsGrid" class="donor-match-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const KERALA_DISTRICTS = [
+      "Thiruvananthapuram", "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
+      "Idukki", "Ernakulam", "Thrissur", "Palakkad", "Malappuram",
+      "Kozhikode", "Wayanad", "Kannur", "Kasaragod"
+    ];
+    const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+    let dashboardData = null;
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function observeReveals() {
+      document.querySelectorAll(".reveal").forEach(el => {
+        if (!el.classList.contains("is-visible")) revealObserver.observe(el);
+      });
+    }
+
+    function animateCounter(id, target) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const end = Number(target) || 0;
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReduced) {
+        el.textContent = end;
+        return;
+      }
+      const start = Number(el.textContent) || 0;
+      const duration = 550;
+      const startTime = performance.now();
+      function step(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(start + (end - start) * eased);
+        if (t < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toast(msg, type = "info") {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = `toast ${type === "ok" ? "ok" : type === "err" ? "err" : ""}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function initSelects() {
+      const distOpts = KERALA_DISTRICTS.map(d => `<option value="${d}">${d}</option>`).join("");
+      const bgOpts = BLOOD_GROUPS.map(b => `<option value="${b}">${b}</option>`).join("");
+      document.getElementById("filterDistrict").innerHTML = `<option value="">All Kerala Districts</option>${distOpts}`;
+      document.getElementById("filterBloodGroup").innerHTML = `<option value="">All Blood Groups</option>${bgOpts}`;
+      document.getElementById("sosDistrict").innerHTML = distOpts;
+      document.getElementById("pledgeDistrict").innerHTML = distOpts;
+      document.getElementById("sosBloodGroup").innerHTML = bgOpts;
+      document.getElementById("pledgeBloodGroup").innerHTML = bgOpts;
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      ["blood", "hospitals", "organs"].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.classList.toggle("hidden", t !== tabName);
+      });
+      observeReveals();
+    }
+
+    function openSosSection() {
+      document.getElementById("publicSosCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("sosPatientName").focus();
+    }
+
+    function requestEmergencyTransfer(hospitalName, district) {
+      document.getElementById("sosHospital").value = hospitalName;
+      document.getElementById("sosDistrict").value = district;
+      document.getElementById("sosUrgency").value = "Critical — Within 1 Hour";
+      document.getElementById("publicSosCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("sosPatientName").focus();
+      toast(`Emergency transfer pre-filled for ${hospitalName}.`, "info");
+    }
+
+    function syncHospitalDistrictFromInput() {
+      if (!dashboardData?.hospitals) return;
+      const val = (document.getElementById("sosHospital").value || "").trim().toLowerCase();
+      const match = dashboardData.hospitals.find(h => h.name.toLowerCase() === val);
+      if (match) {
+        document.getElementById("sosDistrict").value = match.district;
+      }
+    }
+
+    function detectGpsLocation() {
+      const badge = document.getElementById("gpsStatusBadge");
+      if (!navigator.geolocation) {
+        badge.textContent = "Geolocation is not supported by this browser — using selected Kerala district.";
+        toast("Geolocation not supported; using selected district.", "err");
+        return;
+      }
+      badge.textContent = "Detecting live GPS coordinates...";
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          document.getElementById("sosUserLat").value = lat;
+          document.getElementById("sosUserLon").value = lon;
+          badge.innerHTML = `<strong style="color:var(--teal);">Live GPS Locked:</strong> ${lat}, ${lon} (&plusmn;${Math.round(pos.coords.accuracy)}m)`;
+          toast("Live GPS location locked for nearest donor & blood bank ranking!", "ok");
+        },
+        () => {
+          badge.textContent = "GPS permission unavailable — using selected Kerala district / hospital coordinates.";
+          toast("Using selected Kerala district coordinates.", "info");
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    async function loadDashboard(notifyFilter = false) {
+      try {
+        const dist = document.getElementById("filterDistrict").value;
+        const bg = document.getElementById("filterBloodGroup").value;
+        const params = new URLSearchParams();
+        if (dist) params.set("district", dist);
+        if (bg) params.set("blood_group", bg);
+        dashboardData = await apiFetch(`/api/dashboard-data?${params.toString()}`);
+        renderDashboard();
+        if (notifyFilter) {
+          const scope = [dist || "All Districts", bg || "All Groups"].join(" • ");
+          toast(`Live grid updated (${scope})`, "ok");
+        }
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    function formatGoldenRemaining(deadlineIso) {
+      if (!deadlineIso) return "Active";
+      const diffMs = new Date(deadlineIso).getTime() - Date.now();
+      if (Number.isNaN(diffMs)) return "Active";
+      if (diffMs <= 0) return "OVERDUE";
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateGoldenTimers() {
+      document.querySelectorAll(".golden-timer[data-deadline]").forEach(el => {
+        const text = formatGoldenRemaining(el.getAttribute("data-deadline"));
+        el.textContent = `Golden Hour: ${text}`;
+        if (text === "OVERDUE") {
+          el.className = "pill pill-red golden-timer";
+        }
+      });
+    }
+
+    setInterval(updateGoldenTimers, 1000);
+
+    function renderSosRows(sosList) {
+      if (!sosList.length) {
+        return `<tr><td colspan="4" style="color:var(--muted);">No SOS alerts match the current filter.</td></tr>`;
+      }
+      return sosList.map(sos => {
+        const isCrit = sos.urgency.startsWith("Critical") && sos.status !== "Fulfilled";
+        const urgCls = isCrit ? "pill-sos-critical" : (sos.urgency.startsWith("Urgent") ? "pill-amber" : "pill-blue");
+        const stCls = sos.status === "Fulfilled" ? "pill-green" : (sos.status === "Donor En Route" ? "pill-teal" : (sos.status === "Verified & Dispatched" ? "pill-blue" : "pill-amber"));
+        const code = sos.tracking_code || `HNX-SOS-${100 + sos.id}`;
+        const timerBadge = sos.status !== "Fulfilled" && sos.golden_hour_deadline
+          ? `<div style="margin-top:4px;"><span class="pill pill-amber golden-timer" data-deadline="${escapeHtml(sos.golden_hour_deadline)}">Golden Hour: ${formatGoldenRemaining(sos.golden_hour_deadline)}</span></div>`
+          : "";
+        const etaLine = sos.accepted_donor_name
+          ? `<div style="margin-top:4px;"><span class="pill pill-green">${escapeHtml(sos.accepted_donor_name)} &bull; ETA ${sos.accepted_eta_minutes}m</span></div>`
+          : "";
+        return `
+          <tr>
+            <td>
+              <button type="button" class="pill pill-purple" style="border:none;cursor:pointer;margin-bottom:4px;" onclick="quickTrackSos('${escapeHtml(code)}')">${escapeHtml(code)}</button><br/>
+              <strong>${escapeHtml(sos.patient_name)}</strong> (${sos.units_needed}u)<br/>
+              <span style="font-size:11px;color:var(--muted);">${escapeHtml(sos.hospital_name)} &bull; ${escapeHtml(sos.district)}</span><br/>
+              <span style="font-size:11px;color:var(--muted);">${escapeHtml(sos.contact_phone)} ${sos.biker_network_alerted ? "&bull; Bikers Alerted" : ""}</span>
+            </td>
+            <td><span class="blood-chip">${escapeHtml(sos.blood_group)}</span></td>
+            <td><span class="pill ${urgCls}">${isCrit ? '<span class="pill-dot pulse"></span>' : ''}${escapeHtml(sos.urgency)}</span>${timerBadge}</td>
+            <td><span class="pill ${stCls}">${escapeHtml(sos.status)}</span>${etaLine}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function quickTrackSos(code) {
+      document.getElementById("trackSosInput").value = code;
+      fetchAndRenderTracker(code);
+      document.getElementById("sosTrackerCard").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    async function trackSosByCode(e) {
+      e.preventDefault();
+      const code = document.getElementById("trackSosInput").value.trim();
+      if (!code) return;
+      await fetchAndRenderTracker(code);
+    }
+
+    async function fetchAndRenderTracker(code) {
+      const box = document.getElementById("sosTrackerResult");
+      try {
+        const res = await apiFetch(`/api/sos/track/${encodeURIComponent(code)}`);
+        const sos = res.sos;
+        const stagesHtml = (res.stages || []).map(st => `
+          <div style="flex:1;min-width:120px;padding:10px;border-radius:10px;background:${st.done ? "var(--teal-soft)" : "#fff"};border:1px solid ${st.done ? "rgba(13,148,136,0.4)" : "var(--line)"};text-align:center;">
+            <div style="font-size:11px;font-weight:700;color:${st.done ? "var(--teal)" : "var(--muted)"};">${st.done ? "DONE" : "PENDING"}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--navy);margin-top:2px;">${escapeHtml(st.label)}</div>
+          </div>
+        `).join("");
+        const etaNote = sos.accepted_donor_name
+          ? `<div style="margin-top:8px;font-size:13px;color:var(--emerald);font-weight:600;">Donor En Route: ${escapeHtml(sos.accepted_donor_name)} (ETA ${sos.accepted_eta_minutes} mins)</div>`
+          : "";
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div>
+              <strong>${escapeHtml(sos.tracking_code)}</strong> &bull; ${escapeHtml(sos.patient_name)} (${escapeHtml(sos.blood_group)}, ${sos.units_needed}u) at ${escapeHtml(sos.hospital_name)}
+            </div>
+            <span class="pill pill-amber golden-timer" data-deadline="${escapeHtml(sos.golden_hour_deadline)}">Golden Hour: ${formatGoldenRemaining(sos.golden_hour_deadline)}</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">${stagesHtml}</div>
+          ${etaNote}
+        `;
+        box.classList.remove("hidden");
+      } catch (err) {
+        box.innerHTML = `<span style="color:var(--crimson);font-size:13px;font-weight:600;">${escapeHtml(err.message)}</span>`;
+        box.classList.remove("hidden");
+      }
+    }
+
+    function renderTransplantCenters() {
+      if (!dashboardData) return;
+      const q = (document.getElementById("transplantSearch").value || "").trim().toLowerCase();
+      const centers = dashboardData.organ_transplant_centers.filter(c =>
+        !q || c.name.toLowerCase().includes(q) || c.district.toLowerCase().includes(q)
+      );
+      const tcBody = document.getElementById("transplantCentersBody");
+      tcBody.innerHTML = centers.length
+        ? centers.map(c => `
+          <tr>
+            <td><strong>${escapeHtml(c.name)}</strong></td>
+            <td>${escapeHtml(c.district)}</td>
+            <td>${c.ot_rooms_ready}</td>
+            <td><span class="pill ${c.surgeon_status === "Available" ? "pill-green" : "pill-amber"}"><span class="pill-dot ${c.surgeon_status === "Available" ? "pulse" : ""}"></span> ${escapeHtml(c.surgeon_status)}</span></td>
+            <td><a href="tel:${escapeHtml(c.contact_number)}" style="color:var(--cyan);font-weight:600;text-decoration:none;">${escapeHtml(c.contact_number)}</a></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="color:var(--muted);">No transplant centers match your search.</td></tr>`;
+    }
+
+    function renderDashboard() {
+      const d = dashboardData;
+      const s = d.summary;
+
+      const hospListEl = document.getElementById("keralaHospitalsDatalist");
+      if (hospListEl && d.hospitals) {
+        hospListEl.innerHTML = d.hospitals
+          .map(h => `<option value="${escapeHtml(h.name)}">${escapeHtml(h.district)} &bull; ${escapeHtml(h.contact_number)}</option>`)
+          .join("");
+      }
+
+      animateCounter("kpiBlood", s.total_blood_units);
+      animateCounter("kpiSos", s.active_sos_count);
+      animateCounter("kpiIcu", s.total_icu_beds);
+      animateCounter("kpiOt", s.total_ot_rooms_ready);
+      animateCounter("kpiDonors", s.eligible_donors_count);
+      animateCounter("kpiTransplant", s.transplant_centers_count);
+
+      document.getElementById("kpiVent").textContent = `Ventilators: ${s.total_ventilators}`;
+      document.getElementById("kpiHospCount").textContent = `Hospitals online: ${s.total_hospitals}`;
+      document.getElementById("kpiCooldown").textContent = `90-day cooldown hidden: ${d.donor_stats.in_cooldown_count}`;
+      document.getElementById("kpiOrganPledges").textContent = `Active pledges: ${s.active_organ_pledges_count}`;
+
+      // Blood Group Cards with Animated Progress Bars
+      const maxUnits = Math.max(20, ...BLOOD_GROUPS.map(bg => d.blood_stock_by_group[bg] || 0));
+      const tilesEl = document.getElementById("bloodGroupTiles");
+      tilesEl.innerHTML = BLOOD_GROUPS.map((bg, idx) => {
+        const units = d.blood_stock_by_group[bg] || 0;
+        const pct = Math.min(100, Math.round((units / maxUnits) * 100));
+        const isLow = units < 15;
+        return `
+          <div class="blood-tile ${isLow ? "low" : ""} reveal" style="transition-delay:${idx * 40}ms">
+            <div class="blood-tile-top">
+              <span class="blood-tile-group">${bg}</span>
+              <span class="blood-tile-units">${units} units</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-pct="${pct}"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      requestAnimationFrame(() => {
+        tilesEl.querySelectorAll(".progress-fill").forEach(bar => {
+          bar.style.width = `${bar.dataset.pct}%`;
+        });
+      });
+
+      const matrixBody = document.getElementById("districtMatrixBody");
+      matrixBody.innerHTML = KERALA_DISTRICTS.map(dist => {
+        const row = d.blood_stock_by_district[dist] || {};
+        const cells = BLOOD_GROUPS.map(bg => {
+          const val = row[bg] || 0;
+          const style = val < 5 ? 'style="color:var(--crimson);font-weight:700;background:var(--crimson-soft);"' : "";
+          return `<td ${style}>${val}</td>`;
+        }).join("");
+        return `<tr><td><strong>${dist}</strong></td>${cells}<td><strong>${row.total_units || 0}</strong></td></tr>`;
+      }).join("");
+
+      const sosRowsHtml = renderSosRows(d.all_sos);
+      document.getElementById("sosTableBodyOverview").innerHTML = sosRowsHtml;
+      document.getElementById("sosTableBodyFull").innerHTML = sosRowsHtml;
+
+      document.getElementById("eligibleBadge").innerHTML = `<span class="pill-dot pulse"></span> ${d.eligible_donors.length} Eligible`;
+      const donorBody = document.getElementById("donorsTableBody");
+      donorBody.innerHTML = d.eligible_donors.length
+        ? d.eligible_donors.map(u => {
+          const waMsg = `Urgent Blood Request on HUMONEXUS: Need ${u.blood_group} blood in ${u.district}. Are you available to donate?`;
+          const waHref = buildWhatsAppUrl(u.phone, waMsg);
+          return `
+          <tr>
+            <td>
+              <strong>${escapeHtml(u.name)}</strong><br/>
+              <span style="font-size:11px;color:var(--muted);">${escapeHtml(u.phone)}</span><br/>
+              <span class="pill pill-teal" style="margin-top:4px;"><span class="pill-dot pulse"></span> ${u.is_available_now ? "Available Now" : "Scheduled"} &bull; ${escapeHtml(u.availability_window || "24/7 Emergency")}</span>
+            </td>
+            <td><span class="blood-chip">${escapeHtml(u.blood_group)}</span></td>
+            <td>${escapeHtml(u.district)}</td>
+            <td>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <a class="btn btn-teal btn-sm" href="tel:${escapeHtml(u.phone)}">Call Donor</a>
+                <a class="btn btn-whatsapp btn-sm" href="${waHref}" target="_blank" rel="noopener">WhatsApp Alert</a>
+              </div>
+            </td>
+          </tr>
+        `;
+        }).join("")
+        : `<tr><td colspan="4" style="color:var(--muted);">No eligible donors match this filter.</td></tr>`;
+
+      // Hospital Cards with Readiness Status Pills & Staggered Reveal
+      const hospGrid = document.getElementById("hospitalCardsGrid");
+      hospGrid.innerHTML = d.hospitals.map((h, idx) => {
+        const statusCls = h.surgeon_status === "Available"
+          ? "pill-green"
+          : (h.surgeon_status === "In Surgery" ? "pill-red" : "pill-amber");
+        const invHtml = BLOOD_GROUPS.map(bg => {
+          const qty = h.blood_inventory[bg] ?? 0;
+          return `<div class="inv-item ${qty < 3 ? "low" : ""}"><strong>${bg}</strong><span>${qty}u</span></div>`;
+        }).join("");
+        return `
+          <div class="glass-card lift-hover hosp-card reveal" style="transition-delay:${idx * 65}ms">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+              <div>
+                <h3 style="font-size:15px;color:var(--navy);">${escapeHtml(h.name)}</h3>
+                <div style="font-size:12px;color:var(--muted);">${escapeHtml(h.district)} &bull; <a href="tel:${escapeHtml(h.contact_number)}" style="color:var(--cyan);font-weight:600;text-decoration:none;">${escapeHtml(h.contact_number)}</a></div>
+              </div>
+              <span class="pill ${statusCls}"><span class="pill-dot ${h.surgeon_status === "Available" ? "pulse" : ""}"></span> Surgeon ${escapeHtml(h.surgeon_status)}</span>
+            </div>
+            <div class="readiness-pills">
+              <span class="pill ${h.icu_beds_available > 0 ? "pill-teal" : "pill-red"}"><span class="pill-dot ${h.icu_beds_available > 0 ? "pulse" : ""}"></span> ${h.icu_beds_available > 0 ? "ICU Open" : "ICU Full"}</span>
+              <span class="pill ${h.ot_rooms_ready > 0 ? "pill-blue" : "pill-amber"}"><span class="pill-dot ${h.ot_rooms_ready > 0 ? "pulse" : ""}"></span> ${h.ot_rooms_ready > 0 ? "OT Ready" : "OT Busy"}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(h.address)}</div>
+            <div class="hosp-metrics">
+              <div class="metric-box"><strong>${h.icu_beds_available}</strong><span>ICU Beds</span></div>
+              <div class="metric-box"><strong>${h.ot_rooms_ready}</strong><span>OT Ready</span></div>
+              <div class="metric-box"><strong>${h.ventilators_available}</strong><span>Ventilators</span></div>
+              <div class="metric-box"><strong>${h.nurses_on_duty}</strong><span>Nurses</span></div>
+              <div class="metric-box"><strong>${h.surgeons_on_duty}</strong><span>Surgeons</span></div>
+              <div class="metric-box"><strong>${h.is_organ_transplant_licensed ? "Yes" : "No"}</strong><span>Transplant</span></div>
+            </div>
+            <div class="inv-strip">${invHtml}</div>
+            <button class="btn btn-crimson btn-sm" style="justify-content:center;" onclick="requestEmergencyTransfer('${escapeHtml(h.name)}', '${escapeHtml(h.district)}')">Request Emergency Transfer</button>
+          </div>
+        `;
+      }).join("");
+
+      const organBody = document.getElementById("organRegistryBody");
+      organBody.innerHTML = d.organ_registry.map(o => `
+        <tr>
+          <td><strong>${escapeHtml(o.pledge_ref || ("HNX-ORG-" + (100 + o.id)))}</strong></td>
+          <td>${escapeHtml(o.organ_type)}</td>
+          <td><span class="blood-chip">${escapeHtml(o.blood_group)}</span></td>
+          <td>${escapeHtml(o.district)}</td>
+          <td style="font-size:12px;color:var(--muted);">${escapeHtml(o.routed_to || "Verified Kerala K-SOTTO Transplant Hospital")}</td>
+          <td><span class="pill ${o.status === "Matched" ? "pill-purple" : "pill-teal"}">${escapeHtml(o.status)}</span></td>
+        </tr>
+      `).join("");
+
+      renderTransplantCenters();
+      observeReveals();
+    }
+
+    function buildWhatsAppUrl(phone, message) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    }
+
+    function buildSmsUrl(phone, message) {
+      const clean = String(phone || "").replace(/[^\d+]/g, "");
+      return `sms:${clean}?body=${encodeURIComponent(message)}`;
+    }
+
+    function closeSosModal() {
+      document.getElementById("sosMatchModal").classList.add("hidden");
+    }
+
+    function openSosMatchModal(res) {
+      const sos = res.sos;
+      const donors = res.matched_donors || [];
+      const logs = res.dispatch_logs || [];
+
+      document.getElementById("sosModalSummary").textContent =
+        `${sos.tracking_code || ("SOS #" + sos.id)} for ${sos.patient_name} (${sos.units_needed}u ${sos.blood_group}) at ${sos.hospital_name}, ${sos.district} • ${donors.length} compatible donor(s) matched.`;
+
+      const linkBox = document.getElementById("sosModalAcceptLinkBox");
+      if (res.accept_url) {
+        document.getElementById("sosModalAcceptUrlText").textContent = res.accept_url;
+        document.getElementById("sosModalAcceptBtn").href = res.accept_url;
+        linkBox.classList.remove("hidden");
+      } else {
+        linkBox.classList.add("hidden");
+      }
+
+      document.getElementById("sosModalDispatchBadges").innerHTML = logs.length
+        ? logs.map(l => `
+          <span class="pill ${l.channel === "Email" ? "pill-blue" : "pill-green"}">
+            ${escapeHtml(l.channel)} &rarr; ${escapeHtml(l.donor_name)}: ${escapeHtml(l.status)}
+          </span>
+        `).join("")
+        : `<span class="pill pill-amber">No matching available donors found right now — SOS is live for hospital &amp; biker dispatch.</span>`;
+
+      const alertText = `HUMONEXUS SOS: Urgent ${sos.blood_group} blood needed at ${sos.hospital_name}, ${sos.district}. Contact: ${sos.contact_phone}`;
+      const grid = document.getElementById("sosModalDonorsGrid");
+      grid.innerHTML = donors.length
+        ? donors.map(u => {
+          const emailLog = logs.find(l => l.channel === "Email" && l.recipient === u.email);
+          const emailStatus = emailLog ? emailLog.status : "Queued";
+          return `
+            <div class="donor-contact-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong style="color:var(--navy);">${escapeHtml(u.name)}</strong>
+                <div style="display:flex;align-items:center;gap:6px;">
+                <span class="pill ${u.match_type === "Exact Match" ? "pill-green" : "pill-purple"}">${escapeHtml(u.match_type || "Exact Match")}</span>
+                ${u.distance_km != null ? `<span class="pill pill-blue">${u.distance_km} km &bull; ~${u.eta_minutes}m</span>` : ""}
+                <span class="blood-chip">${escapeHtml(u.blood_group)}</span>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--muted);">${escapeHtml(u.district)} &bull; ${escapeHtml(u.phone)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <span class="pill pill-teal"><span class="pill-dot pulse"></span> ${escapeHtml(u.availability_window || "24/7 Emergency")}</span>
+                <span class="pill pill-blue">Email: ${escapeHtml(emailStatus)} (${escapeHtml(u.email)})</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px;">
+                <a class="btn btn-crimson btn-sm" style="justify-content:center;" href="${buildSmsUrl(u.phone, alertText)}">Send SMS</a>
+                <a class="btn btn-whatsapp btn-sm" style="justify-content:center;" href="${buildWhatsAppUrl(u.phone, alertText)}" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn btn-teal btn-sm" style="justify-content:center;" href="tel:${escapeHtml(u.phone)}">Call Donor</a>
+              </div>
+            </div>
+          `;
+        }).join("")
+        : `<div style="color:var(--muted);font-size:13px;">No eligible donors matched at this moment, but your SOS is active on the live grid.</div>`;
+
+      document.getElementById("sosMatchModal").classList.remove("hidden");
+    }
+
+    async function previewNearestResources() {
+      try {
+        const bg = document.getElementById("sosBloodGroup").value;
+        const dist = document.getElementById("sosDistrict").value;
+        const hosp = document.getElementById("sosHospital").value.trim();
+        const res = await apiFetch("/api/sos/nearest", {
+          method: "POST",
+          body: JSON.stringify({
+            blood_group: bg,
+            district: dist,
+            hospital_name: hosp,
+            user_latitude: document.getElementById("sosUserLat").value || null,
+            user_longitude: document.getElementById("sosUserLon").value || null,
+          }),
+        });
+        renderNearestRankedResults(
+          res.nearest_donors || [],
+          res.nearest_hospitals || [],
+          bg,
+          res.reference,
+          hosp || dist,
+          document.getElementById("sosPhone").value.trim()
+        );
+        toast(`Ranked nearest ${bg} donors & blood banks from ${res.reference?.source || dist}.`, "ok");
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    function renderNearestRankedResults(donors, hospitals, bloodGroup, refInfo, hospitalLabel, contactPhone) {
+      const wrap = document.getElementById("nearestRankedSection");
+      wrap.classList.remove("hidden");
+      document.getElementById("nearestDonorsCountBadge").textContent = `${donors.length} Ranked`;
+      document.getElementById("nearestHospitalsCountBadge").textContent = `${hospitals.length} Hospitals`;
+      const refSrc = refInfo?.source ? `from ${refInfo.source}` : "";
+      document.getElementById("nearestDonorsSub").textContent = `Compatible with ${bloodGroup}, sorted by closest distance ${refSrc}`;
+      document.getElementById("nearestHospitalsSub").textContent = `Positive ${bloodGroup} stock, sorted by closest distance ${refSrc}`;
+
+      const alertText = `HUMONEXUS SOS: Urgent ${bloodGroup} blood needed at ${hospitalLabel || "Kerala Hospital"}. Contact: ${contactPhone || "Emergency Desk"}`;
+      const donorsEl = document.getElementById("nearestDonorsCards");
+      donorsEl.innerHTML = donors.length
+        ? donors.slice(0, 6).map(u => `
+          <div class="donor-contact-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="color:var(--navy);">${escapeHtml(u.name)}</strong>
+              <span class="blood-chip">${escapeHtml(u.blood_group)}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <span class="pill ${u.match_type === "Exact Match" ? "pill-green" : "pill-purple"}">${escapeHtml(u.match_type || "Compatible")}</span>
+              ${u.distance_km != null ? `<span class="pill pill-blue">${u.distance_km} km &bull; ~${u.eta_minutes} min</span>` : ""}
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(u.district)} &bull; ${escapeHtml(u.phone)}</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+              <a class="btn btn-crimson btn-sm" style="justify-content:center;" href="${buildSmsUrl(u.phone, alertText)}">SMS</a>
+              <a class="btn btn-whatsapp btn-sm" style="justify-content:center;" href="${buildWhatsAppUrl(u.phone, alertText)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn btn-teal btn-sm" style="justify-content:center;" href="tel:${escapeHtml(u.phone)}">Call</a>
+            </div>
+          </div>
+        `).join("")
+        : `<div style="color:var(--muted);font-size:13px;">No eligible compatible donors available right now.</div>`;
+
+      const hospEl = document.getElementById("nearestHospitalsCards");
+      hospEl.innerHTML = hospitals.length
+        ? hospitals.slice(0, 6).map(h => `
+          <div class="donor-contact-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <strong style="color:var(--navy);">${escapeHtml(h.name)}</strong>
+              <span class="pill pill-teal">${h.units_available_for_group}u ${escapeHtml(bloodGroup)}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              ${h.distance_km != null ? `<span class="pill pill-blue">${h.distance_km} km &bull; ~${h.eta_minutes} min</span>` : ""}
+              <span class="pill pill-green">ICU: ${h.icu_beds_available}</span>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${escapeHtml(h.district)} &bull; ${escapeHtml(h.contact_number)}</div>
+            <a class="btn btn-teal btn-sm" style="justify-content:center;" href="tel:${escapeHtml(h.contact_number)}">Call Hospital Blood Bank</a>
+          </div>
+        `).join("")
+        : `<div style="color:var(--muted);font-size:13px;">No hospitals currently report positive stock for ${escapeHtml(bloodGroup)}.</div>`;
+    }
+
+    async function submitSOS(e) {
+      e.preventDefault();
+      try {
+        const bg = document.getElementById("sosBloodGroup").value;
+        const hosp = document.getElementById("sosHospital").value;
+        const phone = document.getElementById("sosPhone").value;
+        const res = await apiFetch("/api/sos", {
+          method: "POST",
+          body: JSON.stringify({
+            patient_name: document.getElementById("sosPatientName").value,
+            blood_group: bg,
+            units_needed: Number(document.getElementById("sosUnits").value),
+            urgency: document.getElementById("sosUrgency").value,
+            district: document.getElementById("sosDistrict").value,
+            hospital_name: hosp,
+            contact_phone: phone,
+            biker_network_alerted: document.getElementById("sosBikerAlert").checked,
+            user_latitude: document.getElementById("sosUserLat").value || null,
+            user_longitude: document.getElementById("sosUserLon").value || null,
+            user_location_label: document.getElementById("sosLocationLabel").value.trim(),
+          }),
+        });
+        toast(`SOS ${res.sos?.tracking_code || ""} Broadcast Sent! ${res.matching_eligible_donors_notified} nearest compatible donors notified.`, "ok");
+        renderNearestRankedResults(res.matched_donors || [], res.nearest_hospitals || [], bg, res.reference, hosp, phone);
+        openSosMatchModal(res);
+        e.target.reset();
+        await loadDashboard();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function submitOrganPledge(e) {
+      e.preventDefault();
+      const submittedName = document.getElementById("pledgeDonorName").value.trim();
+      try {
+        const res = await apiFetch("/api/organ-pledge", {
+          method: "POST",
+          body: JSON.stringify({
+            donor_name: submittedName,
+            blood_group: document.getElementById("pledgeBloodGroup").value,
+            organ_type: document.getElementById("pledgeOrganType").value,
+            district: document.getElementById("pledgeDistrict").value,
+            consent_verified: document.getElementById("pledgeConsent").checked,
+          }),
+        });
+        const p = res.pledge;
+        document.getElementById("cardPledgeId").textContent = p.pledge_ref || `PLEDGE #${p.id}`;
+        document.getElementById("cardDonorName").textContent = submittedName || "Protected Donor";
+        document.getElementById("cardBloodGroup").textContent = p.blood_group;
+        document.getElementById("cardOrganType").textContent = p.organ_type;
+        document.getElementById("cardDistrict").textContent = p.district;
+        document.getElementById("cardConsent").textContent = p.consent_verified ? "Verified" : "Pending";
+        document.getElementById("cardDate").textContent = new Date().toLocaleDateString();
+        document.getElementById("printableDonorCard").classList.remove("hidden");
+        const routedNames = (res.routed_hospitals || []).map(h => h.name).join(", ");
+        toast(`Organ pledge routed exclusively to: ${routedNames || "Verified Kerala Transplant Hospitals"}.`, "ok");
+        e.target.reset();
+        await loadDashboard();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    (async function bootstrap() {
+      initSelects();
+      await loadDashboard();
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

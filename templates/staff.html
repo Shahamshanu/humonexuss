@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B192C" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HUMONEXUS Staff" />
+  <title>HUMONEXUS | Hospital &amp; Staff Command Portal</title>
+  <link rel="icon" type="image/jpeg" href="/static/logo.jpg" />
+  <link rel="apple-touch-icon" href="/static/logo.jpg" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F8FB;
+      --surface: rgba(255, 255, 255, 0.90);
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: rgba(226, 232, 240, 0.85);
+      --navy: #0B192C;
+      --teal: #0d9488;
+      --cyan: #0891b2;
+      --crimson: #E11D48;
+      --crimson-soft: #fff1f2;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --blue: #0284c7;
+      --blue-soft: #f0f9ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(11, 25, 44, 0.05);
+      --shadow-xl: 0 20px 35px -10px rgba(11, 25, 44, 0.12), 0 8px 16px -6px rgba(13, 148, 136, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Liberation Sans", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(at 10% 0%, rgba(13, 148, 136, 0.07) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(8, 145, 178, 0.07) 0px, transparent 45%),
+        radial-gradient(rgba(11, 25, 44, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .card-title { font-family: "Plus Jakarta Sans", "Inter", sans-serif; }
+
+    .topbar {
+      background: rgba(11, 25, 44, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: calc(14px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) 14px calc(24px + env(safe-area-inset-left));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(11, 25, 44, 0.16);
+    }
+    .topbar-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #ffffff;
+      padding: 2px;
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 18px; letter-spacing: 0.5px; }
+    .brand p { font-size: 12px; color: #94a3b8; }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .user-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .role-badge {
+      text-transform: uppercase;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .role-badge.admin { background: var(--purple); }
+    .role-badge.doctor { background: var(--cyan); }
+    .role-badge.nurse { background: var(--teal); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 40px;
+    }
+    .btn:active { transform: scale(0.95); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-primary { background: var(--crimson); color: #fff; }
+    .btn-primary:hover { background: #be123c; }
+    .btn-blue { background: linear-gradient(135deg, var(--teal) 0%, var(--cyan) 100%); color: #fff; }
+    .btn-blue:hover { filter: brightness(1.06); }
+    .btn-emerald { background: var(--teal); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-outline { background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 1px solid var(--line); }
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .btn-ghost-light:hover { background: rgba(255, 255, 255, 0.18); }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--ink);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 22px auto 40px;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover { box-shadow: var(--shadow-xl); border-color: rgba(13, 148, 136, 0.28); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .grid-2 > .card { margin-bottom: 0; }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-title { font-size: 16px; font-weight: 700; color: var(--navy); }
+    .card-sub { font-size: 12px; color: var(--muted); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .form-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-variant-numeric: tabular-nums;
+    }
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      background: rgba(248, 250, 252, 0.8);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-red { background: var(--crimson-soft); color: var(--crimson); }
+    .pill-green { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-amber { background: var(--amber-soft); color: #b45309; }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+    .blood-chip {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      border: 1px solid #fecdd3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: rgba(11, 25, 44, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 12px 28px rgba(11, 25, 44, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid var(--cyan);
+      max-width: 380px;
+      animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.ok { border-left-color: var(--teal); }
+    .toast.err { border-left-color: var(--crimson); }
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .hidden { display: none !important; }
+    @media (max-width: 768px) {
+      input, select, textarea {
+        font-size: 16px;
+        min-height: 44px;
+      }
+    }
+    @media (max-width: 680px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .container { padding: 0 12px; margin: 16px auto 32px; }
+      .toast-wrap {
+        left: 12px;
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+      }
+      .toast { max-width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/static/logo.jpg" alt="HUMONEXUS Logo" class="brand-logo" />
+        <div>
+          <h1>HUMONEXUS &bull; Hospital &amp; Staff Portal</h1>
+          <p>Role-Based Command Center for Admin, Doctor &amp; Nurse Operations</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/" class="btn btn-ghost-light btn-sm">&larr; Public Emergency Portal</a>
+        <div class="user-chip" id="userChip">
+          <span id="userDisplay">Not signed in</span>
+          <span class="role-badge hidden" id="roleBadge"></span>
+        </div>
+        <button class="btn btn-primary btn-sm hidden" id="logoutBtn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STAFF LOGIN CARD -->
+    <section class="card" id="staffLoginCard">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Staff Sign In (Admin, Doctor, Nurse)</div>
+          <div class="card-sub">Authorized hospital staff and network administrators only</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;width:100%;margin-top:6px;">
+          <div style="padding:8px 12px;border-radius:10px;background:var(--purple-soft);border:1px solid rgba(124,58,237,0.2);">
+            <div style="font-size:12px;font-weight:700;color:var(--purple);">Administrator</div>
+            <div style="font-size:11px;color:var(--muted);">System &amp; Hospital Registry</div>
+          </div>
+          <div style="padding:8px 12px;border-radius:10px;background:var(--blue-soft);border:1px solid rgba(2,132,199,0.2);">
+            <div style="font-size:12px;font-weight:700;color:var(--blue);">Doctor</div>
+            <div style="font-size:11px;color:var(--muted);">Clinical SOS &amp; Surgical Verification</div>
+          </div>
+          <div style="padding:8px 12px;border-radius:10px;background:var(--emerald-soft);border:1px solid rgba(5,150,105,0.2);">
+            <div style="font-size:12px;font-weight:700;color:var(--emerald);">Nurse</div>
+            <div style="font-size:11px;color:var(--muted);">Blood Bank &amp; ICU Readiness</div>
+          </div>
+        </div>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="form-grid">
+          <div><label>Staff Email</label><input id="loginEmail" type="email" required placeholder="staff@hospital.kerala.in" /></div>
+          <div><label>Password</label><input id="loginPassword" type="password" required placeholder="Enter password" /></div>
+        </div>
+        <div class="form-actions">
+          <span style="font-size:12px;color:var(--muted);">Session uses secure HTTP-only cookies.</span>
+          <button type="submit" class="btn btn-blue">Sign In to Staff Console</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- NURSE CONSOLE -->
+    <section class="card hidden" id="panelNurse">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Nurse Console &mdash; Real-Time Blood &amp; ICU Resource Updater</div>
+          <div class="card-sub">Assigned Hospital: <strong id="nurseHospitalLabel">-</strong></div>
+        </div>
+        <span class="pill pill-green">Nurse Role</span>
+      </div>
+      <form onsubmit="submitNurseUpdate(event)">
+        <div class="form-grid">
+          <div><label>ICU Beds Available</label><input id="nurseIcu" type="number" min="0" required /></div>
+          <div><label>Ventilators Available</label><input id="nurseVent" type="number" min="0" required /></div>
+          <div><label>Nurses On Duty</label><input id="nurseCount" type="number" min="0" required /></div>
+        </div>
+        <div style="margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--muted);">Blood Units Available (By Group)</div>
+        <div class="form-grid" id="nurseBloodInputs"></div>
+        <div class="form-actions">
+          <span style="font-size:12px;color:var(--muted);">Updates reflect immediately on the Public Emergency Portal.</span>
+          <button type="submit" class="btn btn-emerald">Save Blood &amp; ICU Inventory</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DOCTOR CONSOLE (Vertical Top-to-Bottom Stacked) -->
+    <section class="hidden" id="panelDoctor" style="display:flex;flex-direction:column;gap:18px;">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">1. Doctor Console &mdash; Incoming Public Blood SOS Priority Queue</div>
+            <div class="card-sub">Review, verify &amp; dispatch, or mark incoming Blood SOS alerts fulfilled</div>
+          </div>
+          <span class="pill pill-blue">Doctor Role</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient &amp; Hospital</th>
+                <th>Blood</th>
+                <th>Urgency</th>
+                <th>Status</th>
+                <th>Doctor Actions</th>
+              </tr>
+            </thead>
+            <tbody id="doctorSosBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2. Doctor Console &mdash; Surgical &amp; OT Readiness</div>
+            <div class="card-sub">Hospital: <strong id="doctorHospitalLabel">-</strong></div>
+          </div>
+          <span class="pill pill-blue">Doctor Role</span>
+        </div>
+        <form onsubmit="submitDoctorSurgery(event)">
+          <div class="form-grid">
+            <div>
+              <label>Surgeon Duty Status</label>
+              <select id="docSurgeonStatus">
+                <option>Available</option>
+                <option>In Surgery</option>
+                <option>On Call</option>
+              </select>
+            </div>
+            <div><label>OT Rooms Ready</label><input id="docOtRooms" type="number" min="0" required /></div>
+            <div><label>Surgeons On Duty</label><input id="docSurgeonsCount" type="number" min="0" required /></div>
+          </div>
+          <div class="form-actions">
+            <span></span>
+            <button type="submit" class="btn btn-blue">Update Surgical Readiness</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SHARED DOCTOR & ADMIN MATCH APPROVAL -->
+    <section class="card hidden" id="panelMatchApproval">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Hospital Organ Transplant Nodal Desk &amp; Trauma Transfer Approval</div>
+          <div class="card-sub">Authorize organ allocations or clear incoming SOS transfers (Doctor &amp; Admin)</div>
+        </div>
+        <span class="pill pill-blue">Doctor / Admin Role</span>
+      </div>
+      <form onsubmit="submitDoctorApproval(event)">
+        <div class="form-grid">
+          <div>
+            <label>Organ Registry Record (Optional)</label>
+            <select id="docOrganId"></select>
+          </div>
+          <div>
+            <label>Target Organ Status</label>
+            <select id="docOrganStatus">
+              <option>Matched</option>
+              <option>Active Pledge</option>
+            </select>
+          </div>
+          <div>
+            <label>Emergency SOS / Trauma Case (Optional)</label>
+            <select id="docSosId"></select>
+          </div>
+          <div>
+            <label>Clinical Notes</label>
+            <input id="docNotes" placeholder="e.g. Crossmatch &amp; OT cleared" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <span></span>
+          <button type="submit" class="btn btn-blue">Approve Transfer / Match</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- SHARED STAFF: REGISTERED BLOOD DONORS & COOLDOWN + ORGAN TRANSPLANT CENTERS (VERTICAL) -->
+    <section class="hidden" id="panelStaffRegistry" style="display:flex;flex-direction:column;gap:18px;">
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Registered Blood Donors &amp; 90-Day Cooldown Status</div>
+            <div class="card-sub" id="staffDonorSummary">Live eligibility &amp; medical cooldown across all 14 Kerala districts</div>
+          </div>
+          <span class="pill pill-green">Donor Registry</span>
+        </div>
+        <div class="table-wrap" style="max-height:340px;">
+          <table>
+            <thead>
+              <tr><th>Donor</th><th>Blood</th><th>District</th><th>Availability</th><th>Status</th></tr>
+            </thead>
+            <tbody id="staffDonorsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">K-SOTTO Hospital Organ Transplant Nodal Centers</div>
+            <div class="card-sub">Verified transplant-licensed hospitals receiving organ pledge alerts</div>
+          </div>
+          <span class="pill pill-purple">Organ Nodal Desk</span>
+        </div>
+        <div class="table-wrap" style="max-height:300px;">
+          <table>
+            <thead>
+              <tr><th>Hospital</th><th>District</th><th>OT Ready</th><th>ICU Beds</th><th>Surgeon Status</th><th>Nodal Contact</th></tr>
+            </thead>
+            <tbody id="staffTransplantBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN COMMAND CENTER (Vertical Top-to-Bottom Stacked) -->
+    <section class="hidden" id="panelAdmin" style="display:flex;flex-direction:column;gap:18px;">
+      <!-- Real-Time Staff Activity & Update Notifications -->
+      <div class="card" id="adminNotificationsCard" style="margin-bottom:0;border-top:4px solid var(--cyan);">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Real-Time Staff Activity &amp; Update Notifications</div>
+            <div class="card-sub">Live alerts whenever Doctors or Nurses update SOS status, blood units, ICU/OT, or organ readiness</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="pill pill-red" id="adminUnreadBadge">0 New Staff Updates</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="markAllNotificationsRead()">Mark All as Read</button>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:260px;">
+          <table>
+            <thead>
+              <tr><th>Time (UTC)</th><th>Staff Member</th><th>Hospital</th><th>Category</th><th>Update Summary</th><th>State</th></tr>
+            </thead>
+            <tbody id="adminNotificationsBody">
+              <tr><td colspan="6" style="color:var(--muted);">Waiting for staff updates...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">1. Admin Command Center &mdash; Incoming Public Blood SOS Priority Queue</div>
+            <div class="card-sub">Verify incoming emergency broadcasts and dispatch rapid-response teams</div>
+          </div>
+          <span class="pill pill-purple">Admin Role</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient &amp; Hospital</th>
+                <th>Blood</th>
+                <th>Urgency</th>
+                <th>Status</th>
+                <th>Admin Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminSosBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">2. Admin: Add Kerala Hospital to Network</div>
+            <div class="card-sub">Register a new hospital into the live 14-district emergency grid</div>
+          </div>
+          <span class="pill pill-purple">Admin Role</span>
+        </div>
+        <form onsubmit="submitAddHospital(event)">
+          <div class="form-grid">
+            <div><label>Hospital Name</label><input id="admHospName" required placeholder="e.g. Baby Memorial Hospital" /></div>
+            <div><label>District</label><select id="admHospDistrict"></select></div>
+            <div><label>Address</label><input id="admHospAddress" required placeholder="Street, City" /></div>
+            <div><label>Contact Number</label><input id="admHospPhone" required placeholder="+91-495-2723272" /></div>
+            <div><label>ICU Beds</label><input id="admIcu" type="number" min="0" value="12" required /></div>
+            <div><label>OT Rooms Ready</label><input id="admOt" type="number" min="0" value="4" required /></div>
+            <div><label>Ventilators</label><input id="admVent" type="number" min="0" value="10" required /></div>
+            <div><label>Nurses On Duty</label><input id="admNurses" type="number" min="0" value="28" required /></div>
+            <div><label>Surgeons On Duty</label><input id="admSurgeons" type="number" min="0" value="8" required /></div>
+            <div><label>Default Blood Units</label><input id="admDefaultBlood" type="number" min="0" value="10" required /></div>
+          </div>
+          <div class="form-actions">
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input id="admTransplant" type="checkbox" checked style="width:auto;" />
+              K-SOTTO Organ Transplant Licensed
+            </label>
+            <button type="submit" class="btn btn-purple">Add Hospital to Network</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">3. Admin: System Audit Trail &amp; Role Monitor</div>
+            <div class="card-sub">Live system audit logs across public &amp; staff actions</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadAuditLogs()">Refresh Audit Logs</button>
+        </div>
+        <div id="adminRoleCounts" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+        <div class="table-wrap" style="max-height:320px;">
+          <table>
+            <thead>
+              <tr><th>Time (UTC)</th><th>Actor</th><th>Action</th><th>Details</th></tr>
+            </thead>
+            <tbody id="auditLogsBody">
+              <tr><td colspan="4" style="color:var(--muted);">Loading audit logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:0;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">4. Admin: Automated SOS Dispatch Logs (Email &amp; SMS)</div>
+            <div class="card-sub">Every emergency alert dispatched to matched eligible donors</div>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="loadDispatchLogs()">Refresh Dispatch Logs</button>
+        </div>
+        <div class="table-wrap" style="max-height:320px;">
+          <table>
+            <thead>
+              <tr><th>Time (UTC)</th><th>SOS #</th><th>Donor</th><th>Channel</th><th>Recipient</th><th>Status</th></tr>
+            </thead>
+            <tbody id="dispatchLogsBody">
+              <tr><td colspan="6" style="color:var(--muted);">Loading dispatch logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    const KERALA_DISTRICTS = [
+      "Thiruvananthapuram", "Kollam", "Pathanamthitta", "Alappuzha", "Kottayam",
+      "Idukki", "Ernakulam", "Thrissur", "Palakkad", "Malappuram",
+      "Kozhikode", "Wayanad", "Kannur", "Kasaragod"
+    ];
+    const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+    let currentUser = null;
+    let dashboardData = null;
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function toast(msg, type = "info") {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = `toast ${type === "ok" ? "ok" : type === "err" ? "err" : ""}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    async function apiFetch(url, options = {}) {
+      const res = await fetch(url, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+      return data;
+    }
+
+    function initSelects() {
+      document.getElementById("admHospDistrict").innerHTML = KERALA_DISTRICTS.map(d => `<option value="${d}">${d}</option>`).join("");
+      document.getElementById("nurseBloodInputs").innerHTML = BLOOD_GROUPS.map(bg => `
+        <div>
+          <label>${bg} Units</label>
+          <input type="number" min="0" id="nurse_bg_${bg}" value="0" required />
+        </div>
+      `).join("");
+    }
+
+    async function submitLogin(e) {
+      e.preventDefault();
+      await performLogin(
+        document.getElementById("loginEmail").value,
+        document.getElementById("loginPassword").value
+      );
+    }
+
+    async function performLogin(email, password) {
+      try {
+        const res = await apiFetch("/api/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        });
+        currentUser = res.user;
+        if (!["admin", "doctor", "nurse"].includes(currentUser.role)) {
+          toast("Staff Portal is for Admin, Doctor, and Nurse accounts.", "err");
+          await logout();
+          return;
+        }
+        toast(`Signed in as ${currentUser.name} (${currentUser.role.toUpperCase()})`, "ok");
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function logout() {
+      stopAdminNotifPolling();
+      try {
+        await apiFetch("/api/logout", { method: "POST" });
+      } catch (_) {}
+      currentUser = null;
+      updateRoleUI();
+      toast("Signed out of Staff Portal.", "info");
+    }
+
+    async function checkSession() {
+      try {
+        const data = await apiFetch("/api/me");
+        currentUser = data.authenticated && ["admin", "doctor", "nurse"].includes(data.user.role)
+          ? data.user
+          : null;
+      } catch (_) {
+        currentUser = null;
+      }
+    }
+
+    async function refreshStaffView() {
+      dashboardData = await apiFetch("/api/dashboard-data");
+      updateRoleUI();
+      if (currentUser?.role === "doctor") {
+        renderSosQueueTable("doctorSosBody");
+      }
+      if (currentUser?.role === "admin") {
+        renderSosQueueTable("adminSosBody");
+        await loadAdminNotifications(false);
+        startAdminNotifPolling();
+        await loadAuditLogs();
+        await loadDispatchLogs();
+      } else {
+        stopAdminNotifPolling();
+      }
+    }
+
+    function updateRoleUI() {
+      const userDisplay = document.getElementById("userDisplay");
+      const roleBadge = document.getElementById("roleBadge");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginCard = document.getElementById("staffLoginCard");
+
+      const panelNurse = document.getElementById("panelNurse");
+      const panelDoctor = document.getElementById("panelDoctor");
+      const panelMatchApproval = document.getElementById("panelMatchApproval");
+      const panelStaffRegistry = document.getElementById("panelStaffRegistry");
+      const panelAdmin = document.getElementById("panelAdmin");
+
+      panelNurse.classList.add("hidden");
+      panelDoctor.classList.add("hidden");
+      panelMatchApproval.classList.add("hidden");
+      panelStaffRegistry.classList.add("hidden");
+      panelAdmin.classList.add("hidden");
+
+      if (!currentUser) {
+        userDisplay.textContent = "Not signed in";
+        roleBadge.className = "role-badge hidden";
+        logoutBtn.classList.add("hidden");
+        loginCard.classList.remove("hidden");
+        return;
+      }
+
+      userDisplay.textContent = currentUser.name;
+      roleBadge.textContent = currentUser.role;
+      roleBadge.className = `role-badge ${currentUser.role}`;
+      logoutBtn.classList.remove("hidden");
+      loginCard.classList.add("hidden");
+
+      if (currentUser.role === "nurse") panelNurse.classList.remove("hidden");
+      if (currentUser.role === "doctor") panelDoctor.classList.remove("hidden");
+      if (currentUser.role === "doctor" || currentUser.role === "admin") panelMatchApproval.classList.remove("hidden");
+      panelStaffRegistry.classList.remove("hidden");
+      if (currentUser.role === "admin") panelAdmin.classList.remove("hidden");
+
+      const hosp = (dashboardData?.hospitals || []).find(h => h.id === currentUser.hospital_id);
+      if (hosp) {
+        document.getElementById("nurseHospitalLabel").textContent = `${hosp.name} (${hosp.district})`;
+        document.getElementById("doctorHospitalLabel").textContent = `${hosp.name} (${hosp.district})`;
+        document.getElementById("nurseIcu").value = hosp.icu_beds_available;
+        document.getElementById("nurseVent").value = hosp.ventilators_available;
+        document.getElementById("nurseCount").value = hosp.nurses_on_duty;
+        BLOOD_GROUPS.forEach(bg => {
+          const inp = document.getElementById(`nurse_bg_${bg}`);
+          if (inp) inp.value = hosp.blood_inventory[bg] ?? 0;
+        });
+        document.getElementById("docSurgeonStatus").value = hosp.surgeon_status;
+        document.getElementById("docOtRooms").value = hosp.ot_rooms_ready;
+        document.getElementById("docSurgeonsCount").value = hosp.surgeons_on_duty;
+      }
+
+      if (dashboardData) {
+        const organSel = document.getElementById("docOrganId");
+        organSel.innerHTML = `<option value="">-- None --</option>` +
+          dashboardData.organ_registry.map(o => `<option value="${o.id}">#${o.id} ${escapeHtml(o.donor_name)} (${o.organ_type}, ${o.blood_group}) [${o.status}]</option>`).join("");
+        const sosSel = document.getElementById("docSosId");
+        sosSel.innerHTML = `<option value="">-- None --</option>` +
+          dashboardData.all_sos.map(s => `<option value="${s.id}">#${s.id} ${escapeHtml(s.patient_name)} (${s.blood_group}, ${s.status})</option>`).join("");
+
+        const allDonors = [
+          ...(dashboardData.eligible_donors || []).map(d => ({ ...d, _eligible: true })),
+          ...(dashboardData.cooldown_donors || []).map(d => ({ ...d, _eligible: false })),
+        ];
+        document.getElementById("staffDonorSummary").textContent =
+          `Total: ${allDonors.length} registered • ${(dashboardData.eligible_donors || []).length} Eligible Now • ${(dashboardData.cooldown_donors || []).length} in 90-day cooldown`;
+        document.getElementById("staffDonorsBody").innerHTML = allDonors.length
+          ? allDonors.map(u => `
+            <tr>
+              <td><strong>${escapeHtml(u.name)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(u.phone || "")}</span></td>
+              <td><span class="blood-chip">${escapeHtml(u.blood_group)}</span></td>
+              <td>${escapeHtml(u.district)}</td>
+              <td style="font-size:12px;">${escapeHtml(u.availability_window || "24/7 Emergency")}</td>
+              <td><span class="pill ${u._eligible ? "pill-green" : "pill-amber"}">${u._eligible ? "Eligible Now" : `Cooldown (${u.cooldown_days_remaining}d left)`}</span></td>
+            </tr>
+          `).join("")
+          : `<tr><td colspan="5" style="color:var(--muted);">No donors registered.</td></tr>`;
+
+        const centers = dashboardData.organ_transplant_centers || [];
+        document.getElementById("staffTransplantBody").innerHTML = centers.length
+          ? centers.map(c => `
+            <tr>
+              <td><strong>${escapeHtml(c.name)}</strong></td>
+              <td>${escapeHtml(c.district)}</td>
+              <td>${c.ot_rooms_ready}</td>
+              <td>${c.icu_beds_available}</td>
+              <td><span class="pill ${c.surgeon_status === "Available" ? "pill-green" : "pill-amber"}">${escapeHtml(c.surgeon_status)}</span></td>
+              <td style="font-size:12px;">${escapeHtml(c.contact_number)}</td>
+            </tr>
+          `).join("")
+          : `<tr><td colspan="6" style="color:var(--muted);">No transplant centers found.</td></tr>`;
+      }
+    }
+
+    function formatGoldenRemaining(deadlineIso) {
+      if (!deadlineIso) return "Active";
+      const diffMs = new Date(deadlineIso).getTime() - Date.now();
+      if (Number.isNaN(diffMs)) return "Active";
+      if (diffMs <= 0) return "OVERDUE";
+      const totalSec = Math.floor(diffMs / 1000);
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) return `${hrs}h ${String(mins).padStart(2, "0")}m`;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateGoldenTimers() {
+      document.querySelectorAll(".golden-timer[data-deadline]").forEach(el => {
+        const text = formatGoldenRemaining(el.getAttribute("data-deadline"));
+        el.textContent = `Golden Hour: ${text}`;
+        if (text === "OVERDUE") {
+          el.className = "pill pill-red golden-timer";
+        }
+      });
+    }
+
+    setInterval(updateGoldenTimers, 1000);
+
+    function renderSosQueueTable(tbodyId) {
+      const tbody = document.getElementById(tbodyId);
+      if (!tbody) return;
+      const list = dashboardData?.all_sos || [];
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">No SOS requests found.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map(sos => {
+        const urgCls = sos.urgency.startsWith("Critical") ? "pill-red" : (sos.urgency.startsWith("Urgent") ? "pill-amber" : "pill-blue");
+        const stCls = sos.status === "Fulfilled" ? "pill-green" : (sos.status === "Donor En Route" ? "pill-green" : (sos.status === "Verified & Dispatched" ? "pill-blue" : "pill-amber"));
+        const bikerBadge = sos.biker_network_alerted
+          ? `<span class="pill pill-blue" style="margin-top:4px;">Bikers Alerted</span>`
+          : `<span class="pill pill-amber" style="margin-top:4px;">Biker Alert Off</span>`;
+        const etaBadge = sos.accepted_donor_name
+          ? `<span class="pill pill-green" style="margin-top:4px;">${escapeHtml(sos.accepted_donor_name)} &bull; ETA ${sos.accepted_eta_minutes}m</span>`
+          : "";
+        const timerBadge = sos.status !== "Fulfilled" && sos.golden_hour_deadline
+          ? `<div style="margin-top:4px;"><span class="pill pill-amber golden-timer" data-deadline="${escapeHtml(sos.golden_hour_deadline)}">Golden Hour: ${formatGoldenRemaining(sos.golden_hour_deadline)}</span></div>`
+          : "";
+        const canVerify = sos.status === "Pending Verification" || sos.status === "Broadcasted";
+        const actions = sos.status !== "Fulfilled"
+          ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${canVerify ? `<button class="btn btn-purple btn-sm" onclick="adminVerifySos(${sos.id}, 'Verified & Dispatched')">Verify &amp; Dispatch</button>` : ""}
+              <button class="btn btn-emerald btn-sm" onclick="adminVerifySos(${sos.id}, 'Fulfilled')">Mark Fulfilled</button>
+            </div>`
+          : `<span style="color:var(--muted);font-size:12px;">Completed</span>`;
+        return `
+          <tr>
+            <td>
+              <span class="pill pill-purple" style="margin-bottom:4px;">${escapeHtml(sos.tracking_code || ("HNX-SOS-" + (100 + sos.id)))}</span><br/>
+              <strong>${escapeHtml(sos.patient_name)}</strong> (${sos.units_needed}u)<br/>
+              <span style="font-size:11px;color:var(--muted);">${escapeHtml(sos.hospital_name)} &bull; ${escapeHtml(sos.district)} &bull; ${escapeHtml(sos.contact_phone)}</span><br/>
+              ${bikerBadge} ${etaBadge}
+            </td>
+            <td><span class="blood-chip">${escapeHtml(sos.blood_group)}</span></td>
+            <td><span class="pill ${urgCls}">${escapeHtml(sos.urgency)}</span>${timerBadge}</td>
+            <td><span class="pill ${stCls}">${escapeHtml(sos.status)}</span></td>
+            <td>${actions}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function submitNurseUpdate(e) {
+      e.preventDefault();
+      const blood_inventory = {};
+      BLOOD_GROUPS.forEach(bg => {
+        blood_inventory[bg] = Number(document.getElementById(`nurse_bg_${bg}`).value);
+      });
+      try {
+        await apiFetch("/api/nurse/update-resources", {
+          method: "POST",
+          body: JSON.stringify({
+            icu_beds_available: Number(document.getElementById("nurseIcu").value),
+            ventilators_available: Number(document.getElementById("nurseVent").value),
+            nurses_on_duty: Number(document.getElementById("nurseCount").value),
+            blood_inventory,
+          }),
+        });
+        toast("Blood & ICU inventory updated!", "ok");
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function submitDoctorSurgery(e) {
+      e.preventDefault();
+      try {
+        await apiFetch("/api/doctor/update-surgery", {
+          method: "POST",
+          body: JSON.stringify({
+            surgeon_status: document.getElementById("docSurgeonStatus").value,
+            ot_rooms_ready: Number(document.getElementById("docOtRooms").value),
+            surgeons_on_duty: Number(document.getElementById("docSurgeonsCount").value),
+          }),
+        });
+        toast("Surgical readiness updated!", "ok");
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function submitDoctorApproval(e) {
+      e.preventDefault();
+      const organ_id = document.getElementById("docOrganId").value;
+      const sos_id = document.getElementById("docSosId").value;
+      try {
+        await apiFetch("/api/doctor/approve-transfer", {
+          method: "POST",
+          body: JSON.stringify({
+            organ_id: organ_id ? Number(organ_id) : null,
+            status: document.getElementById("docOrganStatus").value,
+            sos_id: sos_id ? Number(sos_id) : null,
+            notes: document.getElementById("docNotes").value,
+          }),
+        });
+        toast("Doctor approval recorded!", "ok");
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function adminVerifySos(sosId, status) {
+      try {
+        await apiFetch(`/api/admin/verify-sos/${sosId}`, {
+          method: "POST",
+          body: JSON.stringify({ status }),
+        });
+        toast(`SOS #${sosId} marked '${status}'`, "ok");
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function submitAddHospital(e) {
+      e.preventDefault();
+      try {
+        const res = await apiFetch("/api/admin/add-hospital", {
+          method: "POST",
+          body: JSON.stringify({
+            name: document.getElementById("admHospName").value,
+            district: document.getElementById("admHospDistrict").value,
+            address: document.getElementById("admHospAddress").value,
+            contact_number: document.getElementById("admHospPhone").value,
+            icu_beds_available: Number(document.getElementById("admIcu").value),
+            ot_rooms_ready: Number(document.getElementById("admOt").value),
+            ventilators_available: Number(document.getElementById("admVent").value),
+            nurses_on_duty: Number(document.getElementById("admNurses").value),
+            surgeons_on_duty: Number(document.getElementById("admSurgeons").value),
+            default_blood_units: Number(document.getElementById("admDefaultBlood").value),
+            is_organ_transplant_licensed: document.getElementById("admTransplant").checked,
+          }),
+        });
+        toast(`Added hospital: ${res.hospital.name}`, "ok");
+        e.target.reset();
+        await refreshStaffView();
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    let adminNotifPollTimer = null;
+    let seenNotifIds = new Set();
+    let notifInitialized = false;
+
+    function startAdminNotifPolling() {
+      stopAdminNotifPolling();
+      adminNotifPollTimer = setInterval(() => {
+        if (currentUser?.role === "admin") {
+          loadAdminNotifications(true);
+        }
+      }, 5000);
+    }
+
+    function stopAdminNotifPolling() {
+      if (adminNotifPollTimer) {
+        clearInterval(adminNotifPollTimer);
+        adminNotifPollTimer = null;
+      }
+      seenNotifIds = new Set();
+      notifInitialized = false;
+    }
+
+    async function loadAdminNotifications(isPoll = false) {
+      try {
+        const data = await apiFetch("/api/admin/notifications");
+        const list = data.notifications || [];
+        const unread = Number(data.unread_count || 0);
+        const badge = document.getElementById("adminUnreadBadge");
+        if (badge) {
+          badge.textContent = unread > 0 ? `${unread} New Staff Update${unread === 1 ? "" : "s"}` : "All Caught Up";
+          badge.className = `pill ${unread > 0 ? "pill-red" : "pill-green"}`;
+        }
+
+        if (isPoll && notifInitialized) {
+          const newlyArrived = list.filter(n => !n.is_read_by_admin && !seenNotifIds.has(n.id));
+          newlyArrived.slice(0, 3).forEach(n => {
+            toast(`${n.actor_name}: ${n.action_summary}`, "ok");
+          });
+        }
+        list.forEach(n => seenNotifIds.add(n.id));
+        notifInitialized = true;
+
+        const tbody = document.getElementById("adminNotificationsBody");
+        if (!tbody) return;
+        tbody.innerHTML = list.length
+          ? list.map(n => {
+              const ts = (n.timestamp || "").replace("T", " ").slice(0, 19);
+              const roleCls = n.actor_role === "doctor" ? "pill-blue" : "pill-green";
+              return `
+                <tr style="${n.is_read_by_admin ? "" : "background:rgba(240,253,250,0.85);"}">
+                  <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${escapeHtml(ts)}</td>
+                  <td><strong>${escapeHtml(n.actor_name)}</strong><br/><span class="pill ${roleCls}">${escapeHtml(n.actor_role)}</span></td>
+                  <td style="font-size:12px;">${escapeHtml(n.hospital_name)}</td>
+                  <td><span class="pill pill-purple">${escapeHtml(n.category)}</span></td>
+                  <td style="font-size:12px;">${escapeHtml(n.action_summary)}</td>
+                  <td><span class="pill ${n.is_read_by_admin ? "pill-blue" : "pill-red"}">${n.is_read_by_admin ? "Read" : "Unread"}</span></td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="6" style="color:var(--muted);">No Doctor or Nurse update notifications yet.</td></tr>`;
+      } catch (_) {}
+    }
+
+    async function markAllNotificationsRead() {
+      try {
+        await apiFetch("/api/admin/notifications/read", {
+          method: "POST",
+          body: JSON.stringify({}),
+        });
+        toast("All staff notifications marked as read.", "ok");
+        await loadAdminNotifications(false);
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function loadAuditLogs() {
+      try {
+        const data = await apiFetch("/api/admin/audit-logs");
+        const rc = data.role_counts || data.user_role_counts || {};
+        document.getElementById("adminRoleCounts").innerHTML = Object.entries(rc)
+          .map(([role, cnt]) => `<span class="pill pill-purple">${escapeHtml(role)}: ${cnt}</span>`)
+          .join("");
+        const logs = data.audit_logs || data.logs || [];
+        const tbody = document.getElementById("auditLogsBody");
+        tbody.innerHTML = logs.length
+          ? logs.map(l => {
+              const ts = (l.created_at || l.timestamp || "").replace("T", " ").slice(0, 19);
+              return `
+                <tr>
+                  <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${escapeHtml(ts)}</td>
+                  <td><strong>${escapeHtml(l.actor_role)}</strong><br/><span style="font-size:11px;color:var(--muted);">${escapeHtml(l.actor_email)}</span></td>
+                  <td><span class="pill pill-blue">${escapeHtml(l.action)}</span></td>
+                  <td style="font-size:12px;">${escapeHtml(l.details)}</td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="4" style="color:var(--muted);">No audit logs recorded yet.</td></tr>`;
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    async function loadDispatchLogs() {
+      try {
+        const data = await apiFetch("/api/admin/dispatch-logs");
+        const logs = data.dispatch_logs || [];
+        const tbody = document.getElementById("dispatchLogsBody");
+        tbody.innerHTML = logs.length
+          ? logs.map(l => {
+              const ts = (l.timestamp || "").replace("T", " ").slice(0, 19);
+              return `
+                <tr>
+                  <td style="white-space:nowrap;font-size:11px;color:var(--muted);">${escapeHtml(ts)}</td>
+                  <td><strong>#${l.sos_id}</strong></td>
+                  <td>${escapeHtml(l.donor_name)}</td>
+                  <td><span class="pill ${l.channel === "Email" ? "pill-blue" : "pill-green"}">${escapeHtml(l.channel)}</span></td>
+                  <td style="font-size:12px;">${escapeHtml(l.recipient)}</td>
+                  <td><span class="pill pill-purple">${escapeHtml(l.status)}</span></td>
+                </tr>
+              `;
+            }).join("")
+          : `<tr><td colspan="6" style="color:var(--muted);">No dispatch logs recorded yet.</td></tr>`;
+      } catch (err) {
+        toast(err.message, "err");
+      }
+    }
+
+    (async function bootstrap() {
+      initSelects();
+      await checkSession();
+      await refreshStaffView();
+    })();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
